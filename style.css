@@ -1,0 +1,202 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #11110f;
+  color: #f1eee6;
+  font-family: "DM Sans", sans-serif;
+  min-height: 100vh;
+}
+
+.navbar {
+  height: 80px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #383832;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 2px;
+  color: #f1eee6;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #c7a58e;
+}
+
+.nav-caption,
+.edition,
+.eyebrow,
+.grid-label,
+.grid-instruction,
+footer {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9b998e;
+}
+
+.opening {
+  max-width: 1100px;
+  margin: auto;
+  padding: 100px 30px 30px;
+}
+
+.intro-text {
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(65px, 10vw, 115px);
+  line-height: .95;
+  letter-spacing: -6px;
+  margin: 35px 0 25px;
+  font-weight: 500;
+}
+
+h1 i,
+.creator h2 i {
+  font-family: "Playfair Display", serif;
+  color: #d4b6a1;
+  font-weight: 500;
+}
+
+.description {
+  color: #aaa99f;
+  line-height: 1.8;
+  max-width: 350px;
+  margin: auto;
+  font-size: 14px;
+}
+
+.crossword-section {
+  margin: 85px auto;
+  text-align: center;
+}
+
+.crossword {
+  display: grid;
+  grid-template-columns: repeat(4, 65px);
+  justify-content: center;
+  gap: 5px;
+  margin: 25px auto;
+}
+
+.tile {
+  width: 65px;
+  height: 65px;
+  background: #eeebe3;
+  border: none;
+  color: #171714;
+  font-family: "DM Mono", monospace;
+  font-size: 23px;
+  cursor: pointer;
+  transition: transform .3s, opacity .3s, background .3s;
+}
+
+.tile:hover {
+  background: #d4b6a1;
+  transform: scale(1.06);
+}
+
+.tile.empty {
+  visibility: hidden;
+}
+
+.tile.special {
+  background: #a7b59a;
+  font-size: 27px;
+}
+
+.tile.special:hover {
+  background: #d4b6a1;
+  transform: scale(1.15);
+}
+
+.grid-instruction {
+  font-size: 9px;
+}
+
+.creator {
+  text-align: center;
+  max-width: 430px;
+  margin: 70px auto;
+  animation: reveal .7s ease;
+}
+
+.creator h2 {
+  font: 45px "Playfair Display", serif;
+  margin: 20px 0;
+}
+
+.creator p:not(.eyebrow) {
+  color: #aaa99f;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#enterBtn {
+  margin-top: 30px;
+  padding: 15px 25px;
+  background: transparent;
+  border: 1px solid #77766e;
+  color: #f1eee6;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+#enterBtn:hover {
+  background: #f1eee6;
+  color: #11110f;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 30px;
+  border-top: 1px solid #383832;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-caption {
+    display: none;
+  }
+
+  .opening {
+    padding-top: 75px;
+  }
+
+  .crossword {
+    grid-template-columns: repeat(4, 55px);
+  }
+
+  .tile {
+    width: 55px;
+    height: 55px;
+  }
+}
